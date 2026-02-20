@@ -5,7 +5,7 @@ class Libro_modelo:
         self.tematica = tematica
         
     def get_cantidad_hojas(self):
-        return self.cantidad_hojas
+        return self.cantidad_hojas 
 
     def get_tematica(self):
         return self.tematica
@@ -24,7 +24,7 @@ class Libro_modelo:
         return mensaje
 
     def mostrar_cantidad_hojas(self):
-        mensaje = "el libro tiene la siguiente cantidad: "
+        mensaje = "el libro tiene la siguiente cantidad de hojas: "
         mensaje = mensaje + self.get_cantidad_hojas()
         return mensaje
     

@@ -5,18 +5,6 @@ class autor_modelo:
         self.estado_civil = estado_civil
         self.nacionalidad = nacionalidad
         
-    def set_nombre_autor(self, nombre):
-        self.nombre = nombre
-    
-    def set_edad_autor(self,edad):
-        self.edad = edad
-        
-    def set_estado_civil(self,estado_civil):
-        self.estado_civil = estado_civil
-        
-    def set_nacionalidad_civil(self,nacionalidad):
-        self.nacionalidad = nacionalidad 
-    
     def get_nombre_autor(self):
         return self.nombre
     
@@ -28,6 +16,18 @@ class autor_modelo:
     
     def get_nacionalidad(self):
         return self.nacionalidad
+
+    def set_nombre_autor(self, nombre):
+        self.nombre = nombre
+    
+    def set_edad_autor(self,edad):
+        self.edad = edad
+        
+    def set_estado_civil(self,estado_civil):
+        self.estado_civil = estado_civil
+        
+    def set_nacionalidad_civil(self,nacionalidad):
+        self.nacionalidad = nacionalidad 
         
     def registrar_datos(self):
         mensaje = "se registraron nuevos datos"
@@ -35,12 +35,16 @@ class autor_modelo:
     
     def mostrar_info_autor(self):
         mensaje = "la informacion del autor es la siguiente: "
-        mensaje = mensaje + self.get_nombre_autor + self.get_edad_autor + self.get_estado_civil + self.get_nacionalidad
+        print(f"{mensaje}\n"
+        f" - Nombre: {self.get_nombre_autor()}\n"
+        f" - Edad: {self.get_edad_autor()}\n"
+        f" - Estado civil: {self.get_estado_civil()}\n"
+        f" - Nacionalidad: {self.get_nacionalidad()}")
     
     def buscar_autor(self,dato_buscar):
         mensaje = "autor existe en la base de datos" + dato_buscar
         return mensaje
     
     def dar_baja_autor (self,dato):
-        mensaje="el autor esta inactivo" + dato
+        mensaje = "el autor esta inactivo " + dato
         return mensaje

@@ -5,7 +5,7 @@ class base_datos_libro_modelo:
 
     def guardar_libro(self, obj_libro):
         self.base_datos_libro.append(obj_libro)
-
+                    
     def extender_libros(self, nueva_lista):
         self.base_datos_libro.extend(nueva_lista)
 
@@ -15,17 +15,21 @@ class base_datos_libro_modelo:
     def eliminar_libro(self, obj_libro):
         self.base_datos_libro.remove(obj_libro)
 
-    def eliminar_por_pos_libro(self, obj_libro, pos):
-        self.base_datos_libro.pop(pos, obj_libro)
+    def eliminar_por_pos_libro(self, pos):
+        self.base_datos_libro.pop(pos)
 
-    def buscar_libro(self, nombre_obj):
-        self.base_datos_libro.index(nombre_obj)
+    def buscar_libro(self, obj_libro_buscado):
+        for i, obj in enumerate(self.base_datos_libro):
+            if obj == obj_libro_buscado:
+                return i
 
-    def contar_libro(self, valor):
-        self.base_datos_libro.count(valor)
-
+    def contar_libro(self, obj_libro_contar):
+        print(f"El objeto aparece {self.base_datos_libro.count(obj_libro_contar)} veces en la lista ")
+        
     def ordenar_libros(self):
-        self.base_datos_libro.sort()
+        self.base_datos_libro.sort(
+        key=lambda obj_libro: int(obj_libro.cantidad_hojas)
+    )
 
     def invertir_libros(self):
         self.base_datos_libro.reverse()
